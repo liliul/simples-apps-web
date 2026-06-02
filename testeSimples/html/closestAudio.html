@@ -1,0 +1,56 @@
+<html>
+    <head>
+        <title>Closest JS</title>
+    </head>
+
+    <body>
+        <div class="container">
+            <div>
+                <ul>
+                    <li>
+                        <button class='but-1'>But 1</button>
+                    </li>
+                    <li>
+                        <button>But 2</button>
+                    </li>
+                </ul>
+
+                <button>But 3</button>
+            </div>
+            <button class='but-1'>But 4</button>
+        </div>
+
+        <script>
+
+            class ClosestAudioJS {
+                constructor() {
+                    this.audioClickDoubleDown = new Audio('/click-double-down.wav')
+                }
+
+                functionClick() {
+                    const self = this
+
+                    document.addEventListener('click', function(event) {
+                        if (event.target.closest('button')) {
+                            self.audioClickDoubleDown.currentTime = 0
+                            self.audioClickDoubleDown.play().catch(() => {})
+                        }
+                    })
+                }
+
+                functionClickExemplo() {
+                    document.addEventListener('click', (event) => {
+                        if (event.target.closest('button.but-1')) {
+                            this.audioClickDoubleDown.currentTime = 0
+                            this.audioClickDoubleDown.play().catch(() => {})
+                        }
+                    })
+                }
+            }
+
+            const closestAudioJS = new ClosestAudioJS()
+            // closestAudioJS.functionClick()
+            closestAudioJS.functionClickExemplo()
+        </script>
+    </body>
+</html>
