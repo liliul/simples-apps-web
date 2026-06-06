@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transition Css</title>
+</head>
+<body>
+    <style>
+
+        @media(prefers-reduced-motion: no-preference) {
+            @view-transition {
+                navigation: auto;
+            }
+
+            ::view-transiton-group(page-content) {
+                animation-duration: 1s;
+                animation-timing-function: ease;
+            }
+            ::view-transiton-old(page-content) {
+                animation-name: slide-out;
+            }
+            ::view-transiton-new(page-content) {
+                animation-name: slide-in;
+            }
+
+            main {
+                view-transiton-name: page-content
+            }
+
+            .imgs {
+                view-transiton-name: article-image;
+            }
+
+            @keyframes slide-out {
+                to {
+                    transition: -100vw;
+                }
+            }
+            @keyframes slide-in {
+                from {
+                    transition: 100vw;
+                }
+            }
+        }
+
+
+
+/*    simples      */
+
+       /* @view-transition {
+            navigation: auto;
+        }
+
+        ::view-transiton-group(root) {
+            animation-duration: 1s;
+            animation-timing-function: ease;
+        }
+        ::view-transiton-old(root) {
+            animation-name: slide-out;
+        }
+        ::view-transiton-new(root) {
+            animation-name: slide-in;
+        }
+
+        @keyframes slide-out {
+            to {
+                transition: -100vw;
+            }
+        }
+        @keyframes slide-in {
+            from {
+                transition: 100vw;
+            }
+        }*/
+
+        .card {}
+        .card__li {
+            padding: 6px 10px;
+            display: flex;
+            gap: 10px;
+
+        }
+    </style>
+
+    <h1 class="h1__title">Transition Pages Css</h1>
+
+    <header>
+        <div class="card">
+            <ul>
+                <li class="card__li">
+                    <a href='./darkModeNativo.html'>Page1</a>
+                </li>
+
+                 <li class="card__li">
+                    <a href='./containerQuery.html'>Page2</a>
+                </li>
+
+                 <li class="card__li">
+                    <a href='./cssLayers.html'>Page3</a>
+                </li>
+            </ul>
+        </header>
+    </div>
+</body>
+</html>
