@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Event Tracking - Eventos.</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      height: 2000px;
+    }
+
+    .video {
+      margin-top: 500px;
+      width: 600px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <button id="botao">Curtir</button>
+
+  <video id="video" class="video" controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <script>
+    const eventos = [];
+
+    function registrarEvento(tipo, dados = {}) {
+
+      const evento = {
+        type: tipo,
+        timestamp: Date.now(),
+        url: location.pathname,
+        ...dados
+      };
+
+      eventos.push(evento);
+
+      console.log(evento);
+    }
+
+    // Clique
+    document
+      .getElementById("botao")
+      .addEventListener("click", () => {
+
+        registrarEvento("button_click", {
+          button: "curtir"
+        });
+
+      });
+
+
+    // Scroll
+    let ultimoScroll = 0;
+
+    window.addEventListener("scroll", () => {
+
+      const scrollY = window.scrollY;
+
+      // Evita registrar centenas de eventos por segundo
+      if (Math.abs(scrollY - ultimoScroll) < 200) {
+        return;
+      }
+
+      ultimoScroll = scrollY;
+
+      registrarEvento("scroll", {
+        scrollY: scrollY,
+        viewportHeight: window.innerHeight,
+        documentHeight: document.documentElement.scrollHeight
+      });
+
+    });
+
+
+    // Vídeo
+    const video = document.getElementById("video");
+
+    video.addEventListener("play", () => {
+
+      registrarEvento("video_play", {
+        videoId: "video-001",
+        position: video.currentTime
+      });
+
+    });
+
+
+    video.addEventListener("pause", () => {
+
+      registrarEvento("video_pause", {
+        videoId: "video-001",
+        position: video.currentTime
+      });
+
+    });
+
+
+    video.addEventListener("ended", () => {
+
+      registrarEvento("video_complete", {
+        videoId: "video-001",
+        duration: video.duration
+      });
+
+    });
+
+
+    // Quando o usuário sai da página
+    window.addEventListener("beforeunload", () => {
+
+      registrarEvento("page_exit");
+
+    });
+  </script>
+
+</body>
+</html>
