@@ -20,14 +20,14 @@ html.theme-transition * {
 }
 
 :root {
-  --bg-color: #f8fafc;
-  --text-color: #0f172a;
-  --border: 1px solid rgba(15, 23, 42, 0.15);
-  --bg-hover: #ede9fe;
-  --box-shadow: 0rem 0.4rem 3.2rem rgba(15, 23, 42, 0.15);
-  --outline-color: #7c3aed;
-  --value-color: #7c3aed;
-
+  --bg-color: #121212;
+  --text-color: #FFFFFF;
+  --border: 1px solid rgba(139, 23, 192, 0.205);
+  --bg-hover: #4f015f;
+  --box-shadow: 0rem 0.4rem 3.2rem rgba(146, 26, 194, 0.24);
+  --outline-color: rgba(146, 26, 194, 0.24);
+  --value-color: #9828b4;
+  --switch-label-color: white;
   font-size: 62.5%;
   font-family: "Roboto", sans-serif;
 }
