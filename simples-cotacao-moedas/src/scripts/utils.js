@@ -30,36 +30,36 @@ const meuToggle = document.querySelector("#meuToggle")
 const buttonCoverte = document.querySelector("#button-coverter")
 const tipotheme = localStorage.getItem('themeMode') || 'themeDark'
 
-meuToggle.checked = true
-
-if (tipotheme === "themeDark") {
-	htmlElement.dataset.theme = "themeDark"
-	meuToggle.checked = true
-} else {
-	htmlElement.dataset.theme = "themeLight"
-	meuToggle.checked = false
-}
-
-meuToggle.addEventListener('click', () => {
-	const mode = toggleMode()
-	
-	efeitoTransisaoTema()
-	
-	if (htmlElement.dataset.theme === 'themeDark') {
-		localStorage.setItem('themeMode', 'themeLight')
-		mode.lightMode()
-		meuToggle.checked = false
-	} else {
-		localStorage.setItem('themeMode', 'themeDark')
-		mode.darkMode()
+if (meuToggle) {
+	if (tipotheme === "themeDark") {
+		htmlElement.dataset.theme = "themeDark"
 		meuToggle.checked = true
+	} else {
+		htmlElement.dataset.theme = "themeLight"
+		meuToggle.checked = false
 	}
 
-})
+	meuToggle.addEventListener('change', () => {
+		const mode = toggleMode()
+		efeitoTransisaoTema()
 
+		if (htmlElement.dataset.theme === 'themeDark') {
+			localStorage.setItem('themeMode', 'themeLight')
+			mode.lightMode()
+			meuToggle.checked = false
+		} else {
+			localStorage.setItem('themeMode', 'themeDark')
+			mode.darkMode()
+			meuToggle.checked = true
+		}
+	})
+}
+
+let transitionTimeout
 function efeitoTransisaoTema() {
     htmlElement.classList.add("theme-transition")
-    setTimeout(() => {
+	clearTimeout(transitionTimeout)
+    transitionTimeout = setTimeout(() => {
         htmlElement.classList.remove("theme-transition")
     }, 350)
 }

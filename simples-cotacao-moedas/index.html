@@ -6,6 +6,12 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Conversor de Moedas</title>
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('themeMode') || 'themeDark';
+      document.documentElement.dataset.theme = savedTheme;
+    })();
+  </script>
   <link rel="stylesheet" href="./src/style/index.css" />
   <script type="module" src="./src/api.js" defer></script>
 </head>
