@@ -28,6 +28,8 @@ html.theme-transition * {
   --outline-color: rgba(146, 26, 194, 0.24);
   --value-color: #9828b4;
   --switch-label-color: white;
+  --trocar-moeda: white;
+
   font-size: 62.5%;
   font-family: "Roboto", sans-serif;
 }
