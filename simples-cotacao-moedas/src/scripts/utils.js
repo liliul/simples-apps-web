@@ -46,11 +46,9 @@ if (meuToggle) {
 		if (htmlElement.dataset.theme === 'themeDark') {
 			localStorage.setItem('themeMode', 'themeLight')
 			mode.lightMode()
-			meuToggle.checked = false
 		} else {
 			localStorage.setItem('themeMode', 'themeDark')
 			mode.darkMode()
-			meuToggle.checked = true
 		}
 	})
 }
